@@ -1,0 +1,72 @@
+name: Publish to GitHub Pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Import source archive
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 \
+            "https://tmpfiles.org/dl/1796070507.ecbaac8284655a80/w7AO1PZGMy2s/railsim-source.zip" \
+            -o "$RUNNER_TEMP/railsim-source.zip"
+          echo "0bd1cb5459c13aeced268a29743c495ca01d870de99180bec82b59822402dd3b  $RUNNER_TEMP/railsim-source.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/railsim-source.zip" -d .
+          test -f package-lock.json
+          test -f src/main.ts
+
+      - name: Commit imported source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import Class 88 simulator source, tests and evidence"
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Build for project Pages
+        env:
+          VITE_BASE: /railsim-class-88/
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
