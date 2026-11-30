@@ -25,13 +25,16 @@ jobs:
         run: |
           set -euo pipefail
           urls=(
+            "https://mtqzi-147-135-105-37.free.pinggy.net/railsim-source.zip"
+            "https://ydbjo-147-135-105-37.run.pinggy-free.link/railsim-source.zip"
             "https://x0.at/HXvK.zip"
             "https://tmpfiles.org/dl/1796070507.ecbaac8284655a80/w7AO1PZGMy2s/railsim-source.zip"
           )
           ok=0
           for url in "${urls[@]}"; do
             echo "Trying $url"
-            if curl -fsSL --retry 2 --retry-delay 2 --max-time 120 -A "Mozilla/5.0" \
+            if curl -fsSL --retry 2 --retry-delay 2 --max-time 120 \
+                 -A "Mozilla/5.0" -H "X-Pinggy-No-Screen: true" \
                  "$url" -o "$RUNNER_TEMP/source.zip" \
                && echo "0bd1cb5459c13aeced268a29743c495ca01d870de99180bec82b59822402dd3b  $RUNNER_TEMP/source.zip" | sha256sum -c -; then
               ok=1
