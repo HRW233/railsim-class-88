@@ -1,13 +1,12 @@
-name: Publish to GitHub Pages
+name: Build and deploy to GitHub Pages
 
 on:
   push:
-    paths:
-      - '.github/workflows/pages.yml'
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -20,41 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Import source archive
-        run: |
-          set -euo pipefail
-          urls=(
-            "https://mtqzi-147-135-105-37.free.pinggy.net/railsim-source.zip"
-            "https://ydbjo-147-135-105-37.run.pinggy-free.link/railsim-source.zip"
-            "https://x0.at/HXvK.zip"
-          )
-          ok=0
-          for url in "${urls[@]}"; do
-            echo "Trying $url"
-            if curl -fsSL --retry 2 --retry-delay 2 --max-time 120 \
-                 -A "Mozilla/5.0" -H "X-Pinggy-No-Screen: true" \
-                 "$url" -o "$RUNNER_TEMP/source.zip" \
-               && echo "0bd1cb5459c13aeced268a29743c495ca01d870de99180bec82b59822402dd3b  $RUNNER_TEMP/source.zip" | sha256sum -c -; then
-              ok=1
-              break
-            fi
-          done
-          test "$ok" = 1
-          unzip -oq "$RUNNER_TEMP/source.zip" -d .
-          test -f package-lock.json
-          test -f src/main.ts
-
-      - name: Commit imported source
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Import Class 88 simulator source, tests and evidence"
-            git push origin HEAD:main
-          fi
 
       - uses: actions/setup-node@v4
         with:
