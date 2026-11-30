@@ -1,0 +1,30 @@
+import failed at Mon Nov 30 20:30:15 UTC 2026
+runner: GitHub Actions 1000000646 / Linux
+== https://raw.githubusercontent.com/HRW233/railsim-class-88/main/README.md
+http=200 size=155 time=0.090132
+curl_exit=0
+833b5d846a5213cd92a7dd3fe6362bdfea108c43fdb885558a82febaa0f2bdf4  /tmp/probe
+# railsim-class-88
+Authenticity-first browser train simulator: 240 Hz consist physics, air brakes, b
+== https://registry.npmjs.org/three
+http=200 size=946179 time=0.074729
+curl_exit=0
+eda817f658cdd200d24c79bed05cec77cb0554abee6764d9e0cff3b25c54f168  /tmp/probe
+{"_id":"three","_rev":"580-89ad9c6b04a50716cd02010f7279a535","name":"three","dist-tags":{"latest":"0
+== https://mtqzi-147-135-105-37.free.pinggy.net/railsim-source.zip
+http=200 size=931391 time=0.657520
+curl_exit=0
+0bd1cb5459c13aeced268a29743c495ca01d870de99180bec82b59822402dd3b  /tmp/probe
+PKÅ¢~]ÂêÊ¯j	README.mdUT	ñÚkñÚkux”rêéYËn#Çİ÷WT00BÑÍæKodIã±=#O$y&ÀÀ
+== https://x0.at/HXvK.zip
+http=200 size=931391 time=1.072577
+curl_exit=0
+0bd1cb5459c13aeced268a29743c495ca01d870de99180bec82b59822402dd3b  /tmp/probe
+PKÅ¢~]ÂêÊ¯j	README.mdUT	ñÚkñÚkux”rêéYËn#Çİ÷WT00BÑÍæKodIã±=#O$y&ÀÀ
+== https://tmpfiles.org/dl/1796070507.ecbaac8284655a80/w7AO1PZGMy2s/railsim-source.zip
+http=302 size=454 time=0.439208
+curl_exit=0
+d3fd763f51df19b4128cf50cf9cffae465efea6cec47d86687571cab828f7718  /tmp/probe
+<!DOCTYPE html>
+<html>
+
