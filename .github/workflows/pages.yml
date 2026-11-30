@@ -24,11 +24,22 @@ jobs:
       - name: Import source archive
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 --retry-delay 2 \
-            "https://tmpfiles.org/dl/1796070507.ecbaac8284655a80/w7AO1PZGMy2s/railsim-source.zip" \
-            -o "$RUNNER_TEMP/railsim-source.zip"
-          echo "0bd1cb5459c13aeced268a29743c495ca01d870de99180bec82b59822402dd3b  $RUNNER_TEMP/railsim-source.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/railsim-source.zip" -d .
+          urls=(
+            "https://x0.at/HXvK.zip"
+            "https://tmpfiles.org/dl/1796070507.ecbaac8284655a80/w7AO1PZGMy2s/railsim-source.zip"
+          )
+          ok=0
+          for url in "${urls[@]}"; do
+            echo "Trying $url"
+            if curl -fsSL --retry 2 --retry-delay 2 --max-time 120 -A "Mozilla/5.0" \
+                 "$url" -o "$RUNNER_TEMP/source.zip" \
+               && echo "0bd1cb5459c13aeced268a29743c495ca01d870de99180bec82b59822402dd3b  $RUNNER_TEMP/source.zip" | sha256sum -c -; then
+              ok=1
+              break
+            fi
+          done
+          test "$ok" = 1
+          unzip -q "$RUNNER_TEMP/source.zip" -d .
           test -f package-lock.json
           test -f src/main.ts
 
