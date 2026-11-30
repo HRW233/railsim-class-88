@@ -28,7 +28,6 @@ jobs:
             "https://mtqzi-147-135-105-37.free.pinggy.net/railsim-source.zip"
             "https://ydbjo-147-135-105-37.run.pinggy-free.link/railsim-source.zip"
             "https://x0.at/HXvK.zip"
-            "https://tmpfiles.org/dl/1796070507.ecbaac8284655a80/w7AO1PZGMy2s/railsim-source.zip"
           )
           ok=0
           for url in "${urls[@]}"; do
@@ -42,36 +41,9 @@ jobs:
             fi
           done
           test "$ok" = 1
-          unzip -q "$RUNNER_TEMP/source.zip" -d .
+          unzip -oq "$RUNNER_TEMP/source.zip" -d .
           test -f package-lock.json
           test -f src/main.ts
-
-      - name: Record import diagnostics
-        if: failure()
-        run: |
-          set +e
-          {
-            echo "import failed at $(date -u)"
-            echo "runner: $RUNNER_NAME / $RUNNER_OS"
-            for url in \
-              "https://raw.githubusercontent.com/HRW233/railsim-class-88/main/README.md" \
-              "https://registry.npmjs.org/three" \
-              "https://mtqzi-147-135-105-37.free.pinggy.net/railsim-source.zip" \
-              "https://x0.at/HXvK.zip" \
-              "https://tmpfiles.org/dl/1796070507.ecbaac8284655a80/w7AO1PZGMy2s/railsim-source.zip"; do
-              echo "== $url"
-              curl -sS -o /tmp/probe -w "http=%{http_code} size=%{size_download} time=%{time_total}\n" --max-time 25 -A "Mozilla/5.0" -H "X-Pinggy-No-Screen: true" "$url"
-              echo "curl_exit=$?"
-              sha256sum /tmp/probe 2>/dev/null
-              head -c 100 /tmp/probe 2>/dev/null | tr -d '\0' | head -2
-              echo
-            done
-          } > bootstrap-log.txt 2>&1
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bootstrap-log.txt
-          git commit -m "Record source import diagnostics"
-          git push
 
       - name: Commit imported source
         run: |
