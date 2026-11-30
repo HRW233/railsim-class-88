@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Railsim — Class 88 Driver</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141d1b'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23ffcf4a'/%3E%3Crect x='9' y='17' width='14' height='10' rx='2' fill='%23e8e2d4'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Cab view of the railway"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="speed-block">
+            <div class="limit-sign" title="Line speed"><span id="hud-limit">110</span></div>
+            <div class="speed"><span id="hud-speed">0</span><small>km/h</small></div>
+            <div class="speed-meta">
+              <span id="hud-notch">N0</span>
+              <span class="dot">·</span>
+              <span id="hud-mode">REV N</span>
+              <span class="dot">·</span>
+              <span id="hud-power">0 kN</span>
+            </div>
+            <div id="hud-over-speed" class="mini-warn hidden">OVERSPEED</div>
+            <div id="hud-slip" class="mini-warn slip hidden">WHEEL SLIP</div>
+            <div id="hud-slide" class="mini-warn slip hidden">WHEEL SLIDE</div>
+          </div>
+
+          <div class="journey">
+            <div class="journey-head">
+              <span id="hud-scenario">First Departure</span>
+              <span id="hud-difficulty" class="tag ghost">ASSISTED</span>
+            </div>
+            <div class="clock-line">
+              <span id="hud-clock" class="clock">09:00:00</span>
+              <span id="hud-punctuality" class="tag">ON TIME</span>
+              <span id="hud-weather" class="tag ghost">CLEAR</span>
+            </div>
+            <div class="route-bar" title="Route progress">
+              <div class="route-rail"></div>
+              <div id="route-fill" class="route-fill"></div>
+              <div id="route-stations" class="route-stations"></div>
+              <div id="route-train" class="route-train"></div>
+            </div>
+          </div>
+
+          <div class="next-block">
+            <div class="next-row">
+              <span class="label">NEXT SIGNAL</span>
+              <span id="hud-signal" class="signal clear">CLEAR</span>
+            </div>
+            <div class="next-row sub">
+              <span id="hud-signal-name" class="muted">A1 Ashfield Starter</span>
+              <span id="hud-signal-dist" class="num">0 m</span>
+            </div>
+            <div class="next-row stop">
+              <span class="label">NEXT STOP</span>
+              <span id="hud-stop" class="num">Millbrook</span>
+            </div>
+            <div class="next-row sub">
+              <span id="hud-stop-sched" class="muted">09:05:00</span>
+              <span id="hud-stop-dist" class="num">0 m</span>
+            </div>
+            <div class="next-row sub">
+              <span class="label tiny">NEXT LIMIT</span>
+              <span id="hud-next-limit" class="num">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="brake-block">
+            <div class="panel-title">BRAKE</div>
+            <div class="gauge-line">
+              <span class="gauge-label">BP</span>
+              <div class="bar"><i id="hud-bp-bar"></i></div>
+              <span id="hud-bp" class="num small">500</span>
+            </div>
+            <div class="gauge-line">
+              <span class="gauge-label">BC</span>
+              <div class="bar red"><i id="hud-bc-bar"></i></div>
+              <span id="hud-bc" class="num small">0</span>
+            </div>
+            <div class="gauge-line">
+              <span class="gauge-label">MR</span>
+              <div class="bar amber"><i id="hud-mr-bar"></i></div>
+              <span id="hud-mr" class="num small">800</span>
+            </div>
+            <div id="hud-brake-state" class="brake-state">RELEASED</div>
+            <div id="hud-air" class="air-warning hidden">LOW AIR — BRAKING DEGRADED</div>
+            <div id="hud-recharge" class="air-warning amber hidden">RECHARGING — BRAKES HELD</div>
+          </div>
+
+          <div class="prompt-block">
+            <div id="tutorial" class="tutorial hidden">
+              <div class="tutorial-count" id="tutorial-count">STEP 1 / 8</div>
+              <div class="tutorial-text" id="tutorial-text"></div>
+              <div class="tutorial-hint" id="tutorial-hint"></div>
+            </div>
+            <div id="toast" class="toast"></div>
+          </div>
+
+          <div class="system-block">
+            <div class="system-row">
+              <div class="sunflower" id="hud-sunflower" title="AWS sunflower">
+                <span></span>
+              </div>
+              <div class="vig">
+                <div class="vig-label">VIGILANCE</div>
+                <div class="vig-track"><i id="hud-vig-bar"></i></div>
+              </div>
+            </div>
+            <div id="hud-warning" class="warning hidden">OVERSPEED</div>
+            <div id="hud-penalty" class="warning penalty hidden">
+              PENALTY BRAKE <button id="reset-penalty" class="tiny-btn">RESET</button>
+            </div>
+            <div id="hud-horn" class="horn-chip hidden">HORN</div>
+            <div class="eyebrow">F1 CONTROLS · F2 PHYSICS · ESC MENU</div>
+          </div>
+        </div>
+
+        <div id="banner" class="banner hidden"></div>
+        <div id="hover-tip" class="hover-tip hidden"></div>
+        <div id="station-call" class="station-call hidden"></div>
+      </div>
+
+      <div id="title" class="overlay">
+        <div class="title-wrap">
+          <header class="masthead">
+            <div class="roundel"><span>88</span></div>
+            <div>
+              <h1>Railsim <em>Class 88</em></h1>
+              <p class="lede">A 26.1 km single-track main line, modelled in SI units. Drive the 09:00 to Cranmoor.</p>
+            </div>
+          </header>
+          <div class="scenario-list" id="scenario-list"></div>
+          <div class="title-options">
+            <label class="field">
+              <span>Difficulty</span>
+              <select id="opt-difficulty">
+                <option value="assisted">Assisted</option>
+                <option value="standard" selected>Standard</option>
+                <option value="expert">Expert</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Conditions</span>
+              <select id="opt-weather">
+                <option value="scenario" selected>Scenario default</option>
+                <option value="clear">Clear, dry rail</option>
+                <option value="rain">Rain, wet rail</option>
+                <option value="fog">Fog, damp rail</option>
+                <option value="leaves">Leaf fall</option>
+                <option value="night">Clear night</option>
+              </select>
+            </label>
+            <label class="field checkbox">
+              <input type="checkbox" id="opt-safety" checked />
+              <span>AWS &amp; vigilance active</span>
+            </label>
+            <div class="spacer"></div>
+            <button id="btn-continue" class="btn ghost hidden">Continue saved run</button>
+            <button id="btn-start" class="btn primary">Start driving</button>
+          </div>
+          <p class="footnote">
+            Fixed 240 Hz simulation · deterministic · no accounts, no network. Physics core runs headless
+            and is covered by <span id="test-count">26</span> automated tests.
+          </p>
+        </div>
+      </div>
+
+      <div id="menu" class="overlay hidden">
+        <div class="menu-panel">
+          <div class="menu-head">
+            <h2>Paused</h2>
+            <div class="menu-actions">
+              <button id="btn-resume" class="btn primary">Resume</button>
+              <button id="btn-restart" class="btn">Restart run</button>
+              <button id="btn-quit" class="btn ghost">Quit to menu</button>
+            </div>
+          </div>
+          <div class="tabs" id="menu-tabs">
+            <button data-tab="controls" class="active">Controls</button>
+            <button data-tab="safety">Safety &amp; difficulty</button>
+            <button data-tab="av">Audio &amp; graphics</button>
+            <button data-tab="save">Save</button>
+          </div>
+          <div class="tab-panel" id="tab-controls">
+            <div class="controls-grid" id="controls-grid"></div>
+          </div>
+          <div class="tab-panel hidden" id="tab-safety">
+            <div class="setting">
+              <div><b>Difficulty</b><span>Assisted, standard or expert safety and scoring. Applied on the next run.</span></div>
+              <select id="set-difficulty"><option value="assisted">Assisted</option><option value="standard">Standard</option><option value="expert">Expert</option></select>
+            </div>
+            <div class="setting">
+              <div><b>AWS and vigilance</b><span>Penalty brakes if warnings are ignored. Off makes the run advisory only.</span></div>
+              <label class="switch"><input type="checkbox" id="set-safety" checked /><i></i></label>
+            </div>
+            <div class="setting">
+              <div><b>Overspeed enforcement</b><span>Penalty brake at 8 km/h over the limit for 1.5 s.</span></div>
+              <label class="switch"><input type="checkbox" id="set-overspeed" checked /><i></i></label>
+            </div>
+            <div class="setting">
+              <div><b>Vigilance interval</b><span>Seconds without a control movement before a warning.</span></div>
+              <select id="set-vigilance"><option value="40">40 s</option><option value="60" selected>60 s</option><option value="90">90 s</option></select>
+            </div>
+            <p class="note">Changes to safety systems apply immediately. Difficulty changes require a restart.</p>
+          </div>
+          <div class="tab-panel hidden" id="tab-av">
+            <div class="setting">
+              <div><b>Master volume</b><span>Cab, traction, rail and air sounds.</span></div>
+              <input type="range" id="set-volume" min="0" max="100" value="70" />
+            </div>
+            <div class="setting">
+              <div><b>Ambience volume</b><span>Rain, tunnel roar, rolling noise.</span></div>
+              <input type="range" id="set-ambience" min="0" max="100" value="60" />
+            </div>
+            <div class="setting">
+              <div><b>Graphics quality</b><span>Low reduces lineside detail, sleeper density and rain. Applied on the next run.</span></div>
+              <select id="set-quality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+            </div>
+            <div class="setting">
+              <div><b>Render scale</b><span>Resolution multiplier for weaker GPUs.</span></div>
+              <select id="set-scale"><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.5">150%</option></select>
+            </div>
+          </div>
+          <div class="tab-panel hidden" id="tab-save">
+            <p class="note">Saves live in this browser only. No cloud, no account.</p>
+            <div class="save-row">
+              <button id="btn-save" class="btn">Save now</button>
+              <button id="btn-load" class="btn">Load saved run</button>
+              <button id="btn-export" class="btn ghost">Export JSON</button>
+              <label class="btn ghost file-btn">Import JSON<input type="file" id="btn-import" accept="application/json" /></label>
+            </div>
+            <p id="save-status" class="note"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="results" class="overlay hidden">
+        <div class="results-panel">
+          <header>
+            <p class="eyebrow">RUN COMPLETE</p>
+            <h2 id="res-title">09:00 to Cranmoor</h2>
+            <p id="res-subtitle" class="muted"></p>
+          </header>
+          <div class="score-hero">
+            <div class="score-total"><span id="res-total">0</span><small>/ 100</small></div>
+            <div class="score-bars" id="res-bars"></div>
+            <div class="score-events" id="res-events"></div>
+          </div>
+          <div class="res-table-wrap"><table class="res-table" id="res-stops"></table></div>
+          <div class="res-energy" id="res-energy"></div>
+          <div class="menu-actions">
+            <button id="btn-again" class="btn primary">Drive again</button>
+            <button id="btn-res-menu" class="btn ghost">Back to menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="help" class="overlay hidden">
+        <div class="help-panel">
+          <header>
+            <p class="eyebrow">CONTROLS</p>
+            <h2>Everything is on the desk, and on the keyboard</h2>
+          </header>
+          <div class="controls-grid" id="help-controls"></div>
+          <p class="note">Drag any lever or click any button in the cab with the mouse. Drag empty space to look around. Right-hand drag always looks.</p>
+          <button id="btn-help-close" data-close-help class="btn">Close</button>
+        </div>
+      </div>
+
+      <div id="debug" class="debug hidden">
+        <div class="debug-head">
+          <b>PHYSICS</b>
+          <span id="dbg-perf"></span>
+          <button id="dbg-close" class="tiny-btn">×</button>
+        </div>
+        <div class="debug-grid" id="dbg-globals"></div>
+        <div class="debug-table-wrap"><table id="dbg-cars"></table></div>
+        <div class="debug-note" id="dbg-note"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

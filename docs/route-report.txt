@@ -1,0 +1,75 @@
+
+> railsim-uk@1.0.0 route:check
+> tsx scripts/route-check.ts
+
+Route: Ashfield — Cranmoor
+Length: 26.100 km
+Stations: 5  Signals: 24  Crossings: 1
+Tunnel: 1.05 km
+Min radius: 350 m
+Max grade: up 1.43%, down -1.08%
+Axle-load factor check: first sample y=40.00 m, last y=70.00 m
+
+Stations (km / platform / stop mark):
+  Ashfield Central   0.380 km  platform 200-380  mark 380
+  Millbrook          6.135 km  platform 5955-6135  mark 6135
+  Deanmoor           12.590 km  platform 12410-12590  mark 12590
+  Hollow Vale        19.830 km  platform 19650-19830  mark 19830
+  Cranmoor           26.060 km  platform 25880-26060  mark 26060
+
+Signals:
+  A1  0.700 km  limit 110 km/h  R=straight
+  A2  1.500 km  limit 110 km/h  R=straight
+  A3  2.650 km  limit 110 km/h  R=900
+  A4  3.850 km  limit 110 km/h  R=3889
+  A5  5.000 km  limit 110 km/h  R=straight
+  M1  5.900 km  limit 100 km/h  R=straight
+  M2  6.160 km  limit 100 km/h  R=straight
+  M3  7.350 km  limit 100 km/h  R=straight
+  M4  8.600 km  limit 100 km/h  R=straight
+  M5  9.800 km  limit 100 km/h  R=straight
+  D1  11.100 km  limit 100 km/h  R=straight
+  D2  12.620 km  limit 110 km/h  R=straight
+  D3  13.900 km  limit 110 km/h  R=straight
+  D4  15.200 km  limit  95 km/h  R=straight
+  D5  16.600 km  limit  95 km/h  R=straight
+  D6  17.950 km  limit 100 km/h  R=straight
+  H1  19.500 km  limit 100 km/h  R=straight
+  H2  19.850 km  limit 100 km/h  R=straight
+  H3  21.200 km  limit  85 km/h  R=straight
+  H4  22.500 km  limit 100 km/h  R=straight
+  C1  23.900 km  limit  60 km/h  R=straight
+  C2  25.300 km  limit  60 km/h  R=straight
+  C3  25.860 km  limit  40 km/h  R=straight
+  C4  26.095 km  limit  40 km/h  R=straight
+
+Profile (km, elevation m, grade %, radius m):
+   0    40.0    0.00    str
+   1    40.6    0.09    1500
+   2    41.5    0.08    str
+   3    42.3    0.07    str
+   4    43.0    0.06     700
+   5    43.5    0.05    str
+   6    44.0    0.00    str
+   7    45.2    0.13    str
+   8    46.5    0.13    str
+   9    47.8    0.12    str
+  10    49.0    0.23    str
+  11    52.3    0.33    str
+  12    55.7    0.33   24286
+  13    60.7    0.93    str
+  14    70.0    1.18    str
+  15    84.3    1.43    str
+  16    93.4    0.57    str
+  17    96.2    0.04    str
+  18    94.2   -0.52    str
+  19    89.0   -0.80    str
+  20    81.6   -0.23    str
+  21    79.3   -0.23    str
+  22    77.0   -0.21    str
+  23    75.1   -0.19    str
+  24    73.3   -0.19    str
+  25    71.5   -0.17    str
+  26    70.0    0.00    str
+
+Wrote docs/route-map.svg

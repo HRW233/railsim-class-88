@@ -1,0 +1,111 @@
+
+ RUN  v2.1.9 /workspace/chats/ee8ebf4fb212575e1de6b703
+
+stdout | tests/physics.test.ts > Vehicle dynamics > holds a stable speed that matches the tractive-effort / resistance balance
+[equilibrium] analytic balance 145.56 km/h, simulated 145.55 km/h, residual TE-resistance 10 N, notch 8
+
+stdout | tests/physics.test.ts > Vehicle dynamics > rolls backward on a 1% grade with the brakes released
+[grade] after 10 s: v=-0.782 m/s, direction=-s, head moved -3.91 m, mean a=-0.0782 m/s^2 (gravity alone -0.0981)
+
+stdout | tests/physics.test.ts > Vehicle dynamics > responds to grade in both directions when coasting
+[grades] coasting 20 s from 30 km/h: uphill 21.7, level 28.3, downhill 34.9 km/h
+
+stdout | tests/physics.test.ts > Braking > stops from 110 km/h in a plausible distance and reports the deceleration
+[brake] 110 km/h -> 0 in 487.7 m / 30.8 s; mean deceleration 0.957 m/s^2 (0.098 g); brake build to 50 kPa took 1.20 s; full-service brake force 352985 N = 10.7% of train weight
+
+stdout | tests/physics.test.ts > Braking > makes an emergency application hard to recover from
+[emergency] stopped in 25.8 s with 328 kPa cylinder; 10 s after release still 328 kPa (interlock), 70 s after release 0 kPa, recovery active=false
+
+stdout | tests/physics.test.ts > Braking > propagates brake pipe pressure so rear cars apply measurably later
+[propagation] 7 cars, cylinder >50 kPa: front 1.104 s, rear 1.967 s, lag 0.862 s
+[propagation] car brake pipe / cylinder (kPa) at 1.25 s: 0:359/57  1:364/51  2:370/43  3:380/36  4:392/29  5:407/23  6:424/17
+
+stdout | tests/physics.test.ts > Braking > depletes the auxiliary reservoirs after repeated applications, then recharges
+[depletion] #1 353 kN (107 kPa, AR 457 kPa)  #2 262 kN (80 kPa, AR 429 kPa)  #3 205 kN (62 kPa, AR 412 kPa)  #4 170 kN (52 kPa, AR 402 kPa)  #5 149 kN (45 kPa, AR 395 kPa)  #6 135 kN (41 kPa, AR 391 kPa)  #7 127 kN (39 kPa, AR 389 kPa)  #8 122 kN (37 kPa, AR 387 kPa)  #9 118 kN (36 kPa, AR 386 kPa)  #10 116 kN (35 kPa, AR 385 kPa)
+[depletion] brake force fell to 33% after 10 applications; AR 398 kPa; low air = true
+[depletion] after 120 s recharge: 353 kN (100% of the first application), AR 457 kPa
+
+stdout | tests/physics.test.ts > Adhesion > slips when demanded tractive effort exceeds the leaf-fall adhesion limit
+[slip] mu=0.11, adhesion limit 90.6 kN, demanded 180.0 kN, actual 51.3 kN, slip severity 0.99, speed 3.0 km/h
+
+stdout | tests/physics.test.ts > Adhesion > does not slip at full power on dry rail
+[slip] dry: adhesion limit 247.1 kN, TE 180.0 kN, slip=false
+
+stdout | tests/physics.test.ts > Save / resume > round-trips a running simulation exactly
+[save] t=30.00 s v=30.64 km/h head=1126.70 m -> restored t=30.00 v=30.64 head=1126.70 m
+
+ ✓ tests/physics.test.ts > Vehicle dynamics > holds a stable speed that matches the tractive-effort / resistance balance 1185ms
+ ✓ tests/physics.test.ts > Vehicle dynamics > rolls backward on a 1% grade with the brakes released
+ ✓ tests/physics.test.ts > Vehicle dynamics > responds to grade in both directions when coasting
+ ✓ tests/physics.test.ts > Braking > stops from 110 km/h in a plausible distance and reports the deceleration
+ ✓ tests/physics.test.ts > Braking > makes an emergency application hard to recover from
+ ✓ tests/physics.test.ts > Braking > propagates brake pipe pressure so rear cars apply measurably later
+ ✓ tests/physics.test.ts > Braking > depletes the auxiliary reservoirs after repeated applications, then recharges 635ms
+ ✓ tests/physics.test.ts > Adhesion > slips when demanded tractive effort exceeds the leaf-fall adhesion limit
+ ✓ tests/physics.test.ts > Adhesion > does not slip at full power on dry rail
+ ✓ tests/physics.test.ts > Save / resume > round-trips a running simulation exactly
+stdout | tests/systems.test.ts > Route data > is a valid 20-40 km route with the required features
+[route] 26.10 km, 5 stations, 24 signals, 1.05 km tunnel, 1 level crossing(s), min radius 350 m, grade up 1.43% / down -1.08%
+
+stdout | tests/systems.test.ts > Route data > has a significant smoothed gradient through the tunnel section
+[route] grade at 15.0 km = 1.43% (1 in 70), elevation 57.0 m at Deanmoor -> 96.0 m at the summit
+
+stdout | tests/systems.test.ts > Route data > smooths gradient and curvature so there are no per-metre spikes
+[route] max per-metre change: grade 1.62e-2 percentage points, curvature 7.14e-5 1/m
+
+stdout | tests/systems.test.ts > Route data > has at least one 350 m curve to exercise curve resistance
+[route] tightest curve 350 m; Röckl specific resistance 0.0214 N/kN = 70 N for the 336 t train
+
+stdout | tests/systems.test.ts > Signalling > propagates danger backwards as caution then clear
+[signals] traffic in H3 block -> H1 clear, H2 caution, H3 danger
+
+stdout | tests/systems.test.ts > Signalling > holds a route at danger and keeps permanent signals red
+[signals] held H2 -> H1 caution, H2 danger, C4 permanent danger
+
+stdout | tests/systems.test.ts > Signalling > protects a block occupied by the train itself
+[signals] train in M2 block -> M1 caution, M2 danger
+
+stdout | tests/systems.test.ts > Movement authority > enforces a red signal with a penalty brake and records a SPAD
+[authority] approaching H3 at danger? H2=danger, H3=danger
+[authority] events: stationCall, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, aws, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, railJoint, spad, signalPassed, penalty; penalty=true (Signal passed at danger)
+
+stdout | tests/systems.test.ts > Safety systems > applies a penalty brake for sustained overspeed
+[safety] overspeed penalty=true reason="Overspeed" after 3.0 s
+
+stdout | tests/systems.test.ts > Safety systems > applies a penalty when AWS is not acknowledged in time
+[safety] AWS penalty=true reason="AWS warning not acknowledged"
+
+stdout | tests/systems.test.ts > Safety systems > applies a penalty when the vigilance timer expires, and reset needs a standstill
+[safety] vigilance penalty=true reason="Vigilance timer expired"
+
+stdout | tests/systems.test.ts > Safety systems > releases the emergency hold and lets the brakes come off when safety is disabled
+[safety-off] hold=false, BC 0 kPa, BP 500 kPa
+
+stdout | tests/systems.test.ts > Safety systems > includes the independent locomotive brake in the brake summary
+[independent] loco cylinder 420 kPa, combined max 420 kPa, force 104 kN
+
+stdout | tests/systems.test.ts > Scoring > scores punctuality, stopping accuracy, discipline and energy transparently
+[score] total 65.2/100 (punctuality 16.7/40, stopping 27.8/30, discipline 11/20, efficiency 9.7/10); overspeeds 1, penalties 1, energy 350 kWh
+
+ ✓ tests/systems.test.ts > Route data > is a valid 20-40 km route with the required features
+ ✓ tests/systems.test.ts > Route data > has a significant smoothed gradient through the tunnel section
+ ✓ tests/systems.test.ts > Route data > smooths gradient and curvature so there are no per-metre spikes
+ ✓ tests/systems.test.ts > Route data > has at least one 350 m curve to exercise curve resistance
+ ✓ tests/systems.test.ts > Signalling > propagates danger backwards as caution then clear
+ ✓ tests/systems.test.ts > Signalling > holds a route at danger and keeps permanent signals red
+ ✓ tests/systems.test.ts > Signalling > protects a block occupied by the train itself
+ ✓ tests/systems.test.ts > Movement authority > enforces a red signal with a penalty brake and records a SPAD
+ ✓ tests/systems.test.ts > Safety systems > applies a penalty brake for sustained overspeed
+ ✓ tests/systems.test.ts > Safety systems > applies a penalty when AWS is not acknowledged in time
+ ✓ tests/systems.test.ts > Safety systems > applies a penalty when the vigilance timer expires, and reset needs a standstill
+ ✓ tests/systems.test.ts > Safety systems > is inert when disabled, so beginners are not punished
+ ✓ tests/systems.test.ts > Safety systems > releases a latched penalty when safety is switched off
+ ✓ tests/systems.test.ts > Safety systems > releases the emergency hold and lets the brakes come off when safety is disabled
+ ✓ tests/systems.test.ts > Safety systems > includes the independent locomotive brake in the brake summary
+ ✓ tests/systems.test.ts > Scoring > scores punctuality, stopping accuracy, discipline and energy transparently
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  17:43:33
+   Duration  3.17s (transform 208ms, setup 0ms, collect 299ms, tests 2.57s, environment 0ms, prepare 101ms)
+

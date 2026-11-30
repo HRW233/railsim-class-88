@@ -1,0 +1,13 @@
+
+> railsim-uk@1.0.0 drive:check
+> tsx scripts/drive-check.ts
+
+[drive] stop 1: millbrook    at 4.90 min, error 1.5 m, speed 0.0 km/h
+[drive] stop 2: deanmoor     at 10.35 min, error 3.5 m, speed 0.0 km/h
+[drive] stop 3: hollow-vale  at 16.75 min, error 7.0 m, speed 0.0 km/h
+[drive] stop 4: cranmoor     at 23.17 min, error 4.1 m, speed 0.0 km/h
+[drive] simulated 23.20 min, max speed 107.4 km/h
+[drive] completed=true reason=finished
+[drive] stops: millbrook +1.5 m, deanmoor +3.5 m, hollow-vale +7.0 m, cranmoor +4.1 m
+[drive] score 86.9/100 = punctuality 33.5/40, stopping 24.7/30, discipline 20.0/20, efficiency 8.7/10; overspeeds 0, SPADs 0, penalties 0, energy 391.8 kWh
+[drive] PASS: full route driven end to end with every station called.

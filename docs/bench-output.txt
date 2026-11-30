@@ -1,0 +1,6 @@
+Consist: 7 cars, 336.0 t
+Steps: 50000 (208.3 s of sim time)
+Wall time: 306.0 ms
+Per step: 6.12 us
+Real-time multiple at 240 Hz: 681x
+Speed reached: 117.7 km/h, energy 112.3 kWh

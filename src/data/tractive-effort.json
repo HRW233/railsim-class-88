@@ -1,0 +1,40 @@
+{
+  "class88-traction": {
+    "id": "class88-traction",
+    "description": "Class 88 electric, 2.0 MW at rail, 180 kN starting effort, 4 driven axles. Constant effort to 40 km/h, constant power to 150 km/h, then a falloff to the 160 km/h equipment limit.",
+    "points": [
+      { "speedKph": 0, "forceN": 180000 },
+      { "speedKph": 40, "forceN": 180000 },
+      { "speedKph": 50, "forceN": 144000 },
+      { "speedKph": 60, "forceN": 120000 },
+      { "speedKph": 70, "forceN": 102857 },
+      { "speedKph": 80, "forceN": 90000 },
+      { "speedKph": 90, "forceN": 80000 },
+      { "speedKph": 100, "forceN": 72000 },
+      { "speedKph": 110, "forceN": 65455 },
+      { "speedKph": 120, "forceN": 60000 },
+      { "speedKph": 130, "forceN": 55385 },
+      { "speedKph": 140, "forceN": 51429 },
+      { "speedKph": 150, "forceN": 48000 },
+      { "speedKph": 158, "forceN": 44000 },
+      { "speedKph": 162, "forceN": 30000 },
+      { "speedKph": 165, "forceN": 0 }
+    ]
+  },
+  "class88-dynamic": {
+    "id": "class88-dynamic",
+    "description": "Regenerative brake, 130 kN peak at 60 km/h, fading below 15 km/h and to zero at walking pace. Independent of the air brake.",
+    "points": [
+      { "speedKph": 0, "forceN": 0 },
+      { "speedKph": 4, "forceN": 0 },
+      { "speedKph": 12, "forceN": 40000 },
+      { "speedKph": 25, "forceN": 90000 },
+      { "speedKph": 40, "forceN": 120000 },
+      { "speedKph": 60, "forceN": 130000 },
+      { "speedKph": 90, "forceN": 115000 },
+      { "speedKph": 120, "forceN": 85000 },
+      { "speedKph": 140, "forceN": 55000 },
+      { "speedKph": 160, "forceN": 25000 }
+    ]
+  }
+}

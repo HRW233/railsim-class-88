@@ -1,0 +1,73 @@
+{
+  "locomotive": {
+    "id": "class88",
+    "name": "Class 88 electric",
+    "kind": "locomotive",
+    "massKg": 84000,
+    "lengthM": 18.9,
+    "rotationalInertiaFactor": 1.08,
+    "axleCount": 4,
+    "maxSpeedKph": 160,
+    "rigidWheelbaseM": 12.6,
+    "davis": {
+      "aNperKN": 1.4,
+      "bNperKNperKph": 0.012,
+      "cNperKNperKph2": 0.0004
+    },
+    "brake": {
+      "fullServiceForceN": 90600,
+      "referenceCylinderPa": 110000,
+      "auxReservoirM3": 0.07,
+      "cylinderM3": 0.028,
+      "applyCrackPa": 25000,
+      "releaseCrackPa": 25000,
+      "applyConductance": 190,
+      "chargeConductance": 9.5,
+      "exhaustConductance": 200,
+      "brakedWeightPercent": 110
+    },
+    "loco": {
+      "tractionCurveId": "class88-traction",
+      "dynamicBrakeCurveId": "class88-dynamic",
+      "maxTractiveEffortN": 180000,
+      "continuousPowerW": 2000000,
+      "maxSpeedKph": 160,
+      "independentBrakeForceN": 90000,
+      "auxiliaryPowerW": 60000,
+      "driveEfficiency": 0.88,
+      "wheelDiameterM": 1.0,
+      "gearRatio": 4.21,
+      "motorPolePairs": 2,
+      "pantographRequired": true,
+      "adhesionMassFraction": 1.0
+    }
+  },
+  "coach": {
+    "id": "mk3a-coach",
+    "name": "Mk3a coach",
+    "kind": "coach",
+    "massKg": 42000,
+    "lengthM": 23.5,
+    "rotationalInertiaFactor": 1.04,
+    "axleCount": 4,
+    "maxSpeedKph": 160,
+    "rigidWheelbaseM": 17.0,
+    "davis": {
+      "aNperKN": 1.6,
+      "bNperKNperKph": 0.02,
+      "cNperKNperKph2": 0.00055
+    },
+    "brake": {
+      "fullServiceForceN": 45300,
+      "referenceCylinderPa": 110000,
+      "auxReservoirM3": 0.07,
+      "cylinderM3": 0.028,
+      "applyCrackPa": 25000,
+      "releaseCrackPa": 25000,
+      "applyConductance": 190,
+      "chargeConductance": 9.5,
+      "exhaustConductance": 200,
+      "brakedWeightPercent": 110
+    }
+  }
+}
